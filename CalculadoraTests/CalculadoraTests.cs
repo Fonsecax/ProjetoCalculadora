@@ -1,5 +1,5 @@
 using Xunit;
-using Calculadora.Services;
+using Calc = Calculadora.Services.Calculadora;
 
 namespace CalculadoraTests
 {
@@ -9,7 +9,7 @@ namespace CalculadoraTests
         public void Somar()
         {
             // Arrange
-            CalculadoraImp calc = new CalculadoraImp();
+            Calc calc = new Calc("2026-12-19");
             int num1 = 540;
             int num2 = 14;
             int resultado = num1 + num2;
@@ -25,7 +25,7 @@ namespace CalculadoraTests
         public void Multiplicar()
         {
             // Arrange
-            var calc = new CalculadoraImp();
+            var calc = new Calc("2026-12-19");
             int num1 = 2;
             int num2 = 10;
             int resultadoEsperado = 2 * 10;
@@ -41,7 +41,7 @@ namespace CalculadoraTests
         public void Subtrair()
         {
             // Arrange
-            var calc = new CalculadoraImp();
+            var calc = new Calc("2026-12-19");
             int num1 = 5;
             int num2 = 3;
             int resultadoEsperado = 5 - 3;
@@ -56,7 +56,7 @@ namespace CalculadoraTests
         public void DividirDoisNumeros_RetornarSucesso()
         {
             // Arrange
-            var calc = new CalculadoraImp();
+            var calc = new Calc("2026-12-19");
             int num1 = 10;
             int num2 = 5;
             int resultado = 10 / 5;
@@ -71,7 +71,7 @@ namespace CalculadoraTests
         [Fact]
         public void TestarDivisaoPorZero()
         {
-            var calc = new CalculadoraImp();
+            var calc = new Calc("2026-12-19");
 
             Assert.Throws<DivideByZeroException>(() => calc.Dividir(3, 0));
         }
@@ -80,7 +80,7 @@ namespace CalculadoraTests
         public void TestarHistorico()
         {
             // Arrange
-            var calc = new CalculadoraImp();
+            var calc = new Calc("2026-12-19");
 
             // Act
             calc.Somar(1, 2);
